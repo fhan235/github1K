@@ -303,3 +303,11 @@ tr:last-child td { border-bottom: none; }
   .row-body { padding: 4px 12px 14px 52px; }
   .hero-title h2 { font-size: 1.3rem; }
 }
+
+/* ── 构建时预渲染的首屏（SEO / 转发卡片 / 无 JS）─────────── */
+/* 平时隐藏：JS 加载后会用交互版替换 #hero 与 #list 的内容；
+   无 JS 时由 index.html 里 noscript 内联样式显示。 */
+.prerender { display: none; }
+.prerender-list { padding-left: 1.5em; margin: 10px 0 16px; }
+.prerender-list li { margin: 6px 0; line-height: 1.6; }
+.prerender-list .meta { color: var(--muted); font-size: .82rem; }

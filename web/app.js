@@ -22,6 +22,31 @@ const PODIUM_SIZE = 3;
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 const $ = (id) => document.getElementById(id);
+
+/* ---------------- GoatCounter 访问统计（可选） ---------------- */
+//
+// 只有构建时配置了 G1K_GOATCOUNTER（页面带 count.js）时才生效，否则全部为无操作。
+// 记录三类数据：
+// 1. 首页浏览：count.js 自身在页面加载时计一次（路径为 /github1K/）。
+// 2. 各期周榜 / 各天日报浏览：路径为 location.pathname + /w/<id> / /d/<date>，
+//    用 location.pathname 前缀是为了站点部署在子路径或换自定义域名时统计仍一致。
+// 3. 项目点击：path 为 click/<owner>/<repo>（event 事件），跨期可聚合。
+
+/** GoatCounter 计数；脚本未加载或已加载完（window.goatcounter 卸载）时静默跳过。 */
+function gcCount(vars) {
+  const gc = window.goatcounter;
+  if (gc && typeof gc.count === "function") {
+    try { gc.count(vars); } catch { /* 统计失败不影响页面 */ }
+  }
+}
+
+function trackPV(suffix) {
+  gcCount({ path: location.pathname.replace(/\/$/, "") + "/" + suffix });
+}
+
+function trackClick(fullName) {
+  gcCount({ path: "click/" + fullName, event: true });
+}
 const state = {
   view: "week",
   index: null,
@@ -101,7 +126,10 @@ function avatar(p, size = 22) {
 function repoLink(p) {
   const [owner, repo] = p.name.split("/");
   const url = safeGithubUrl(p.url);
-  return el("a", url ? { href: url, target: "_blank", rel: "noopener noreferrer", onclick: (e) => e.stopPropagation() } : {},
+  return el("a", url ? {
+    href: url, target: "_blank", rel: "noopener noreferrer",
+    onclick: (e) => { e.stopPropagation(); trackClick(p.name); },
+  } : {},
     el("span", { class: "owner", text: `${owner}/` }), repo);
 }
 
@@ -211,6 +239,7 @@ async function loadWeek(id) {
   if (!cats.has(state.cat)) state.cat = "";
   if (!langs.has(state.lang)) state.lang = "";
 
+  trackPV(`w/${id}`);
   renderHero();
   renderLangOptions();
   render();
@@ -631,6 +660,7 @@ async function loadDay(day) {
   if (!cats.has(state.daily.cat)) state.daily.cat = "";
   if (!langs.has(state.daily.lang)) state.daily.lang = "";
 
+  trackPV(`d/${day}`);
   renderDailyHero();
   renderDailyLangs();
   renderDaily();

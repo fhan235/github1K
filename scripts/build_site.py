@@ -429,7 +429,33 @@ def _esc(s: object) -> str:
     return _html.escape(str(s or ""))
 
 
-def _render_week_page(w: dict, no: int, base: str) -> str:
+# ── 访问统计（GoatCounter，可选）───────────────────────────────────────────
+#
+# 配置了 G1K_GOATCOUNTER 后：
+# - 首页 / SPA：index.html 末尾注入 count.js（见 _inject_index），浏览与点击由
+#   web/app.js 里 gcCount() 上报；
+# - 静态分享页 /w/、/d/：没有 JS，用 1×1 像素图计数（见 _gc_pixel）。
+# 两类页面计数路径统一为站点路径（/w/<id>/、/d/<date>/、/github1K/）。
+
+# 分享页 CSP：只允许加载 GoatCounter 像素图；页面本身没有任何脚本。
+_SHARE_PAGE_CSP = (
+    '<meta http-equiv="Content-Security-Policy" content='
+    '"default-src \'none\'; img-src \'self\' https://*.goatcounter.com; '
+    'style-src \'unsafe-inline\'">'
+)
+
+
+def _gc_pixel(analytics: str, page_path: str) -> str:
+    """GoatCounter 无 JS 像素图；未配置统计时返回空串。"""
+    if not analytics:
+        return ""
+    return (
+        f'<img src="https://{_esc(analytics)}.goatcounter.com/count?p='
+        f'{_esc(page_path)}" width="1" height="1" alt="" aria-hidden="true">'
+    )
+
+
+def _render_week_page(w: dict, no: int, base: str, analytics: str = "") -> str:
     title = f"第 {no} 期 GitHub 破千周榜（{w['start']} → {w['end']}）"
     hl = w.get("highlights") or {}
     desc = hl.get("headline") or (
@@ -466,6 +492,7 @@ def _render_week_page(w: dict, no: int, base: str) -> str:
 <meta property="og:url" content="{_esc(url)}">
 <meta property="og:image" content="{_esc(base)}/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
+{_SHARE_PAGE_CSP}
 <style>{_PAGE_CSS}</style>
 </head>
 <body><main>
@@ -483,12 +510,13 @@ def _render_week_page(w: dict, no: int, base: str) -> str:
 <p class="meta">项目介绍由大模型根据 GitHub 公开信息与 README 生成，可能存在偏差 ·
 数据与源码：<a href="https://github.com/fhan235/github1K">github1K</a> ·
 <a href="{_esc(base)}/feed.xml">RSS 订阅</a></p>
+{_gc_pixel(analytics, f"/w/{w['id']}/")}
 </main></body>
 </html>
 """
 
 
-def _render_day_page(d: dict, base: str) -> str:
+def _render_day_page(d: dict, base: str, analytics: str = "") -> str:
     title = f"{d['date']} GitHub 破千日报"
     desc = d.get("headline") or f"当天 {len(d['projects'])} 个项目突破 1000 Star"
     url = f"{base}/d/{d['date']}/"
@@ -530,6 +558,7 @@ def _render_day_page(d: dict, base: str) -> str:
 <meta property="og:url" content="{_esc(url)}">
 <meta property="og:image" content="{_esc(base)}/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
+{_SHARE_PAGE_CSP}
 <style>{_PAGE_CSS}</style>
 </head>
 <body><main>
@@ -542,6 +571,7 @@ def _render_day_page(d: dict, base: str) -> str:
 </ol>
 {more}
 <p><a href="{_esc(base)}/#v=daily&amp;d={_esc(d['date'])}">查看交互版 →</a></p>
+{_gc_pixel(analytics, f"/d/{d['date']}/")}
 </main></body>
 </html>
 """
@@ -600,10 +630,89 @@ def _render_sitemap(weeks: list[dict], days: list[dict], base: str) -> str:
 
 _ANALYTICS_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,60}$")
 
+_DEFAULT_OG_DESC = (
+    "每天追踪刚突破 1000 Star 的 GitHub 新项目，每周精选 100 个，由 AI 写好中文解读。"
+)
+_PRERENDER_TOP_N = 20  # 首页预渲染展示的精选项目数
 
-def _inject_index(out: Path, base: str, analytics: str) -> None:
+
+def _render_prerender(w: dict, no: int, base: str) -> str:
+    """构建进 index.html 的静态首屏：最新一期的看点 + 前 N 个精选。
+
+    目的：搜索引擎 / 微信转发卡片 / 禁用 JS 的访客能直接看到内容
+    （JS 加载后会被替换成交互版）。所有文本经 _esc 转义。
+    """
+    hl = w.get("highlights") or {}
+    points = "".join(f"<li>{_esc(p)}</li>" for p in hl.get("points", []))
+    items = []
+    for i, p in enumerate(w["finalists"][:_PRERENDER_TOP_N], 1):
+        intro = p.get("intro") or {}
+        line = intro.get("one_liner") or (p.get("description") or "")[:60]
+        meta = [f"⭐ {p['current_stars'] or p['stars_at_breakthrough'] or '—'}"]
+        if p.get("weekly_gain"):
+            meta.append(f"一周 +{p['weekly_gain']:,}")
+        items.append(
+            f'<li><b>{_esc(p["name"])}</b> — {_esc(line)}'
+            f' <span class="meta">{i}. {" · ".join(_esc(m) for m in meta)}</span></li>'
+        )
+    return f"""<div id="prerender" class="prerender">
+<section class="hero">
+<div class="hero-title"><h2>第 {no} 期</h2>
+<span class="range">{w['start']} → {w['end']}</span></div>
+<div class="highlights"><div class="eyebrow">本周看点</div>
+<p class="headline">{_esc(hl.get('headline', ''))}</p>
+<ul>{points}</ul></div>
+<div class="stats"><div class="stat"><div class="label">本周突破 1K</div>
+<div class="value">{w['total_breakthroughs'] or '—'}</div>
+<div class="sub">精选 {len(w['finalists'])} 个 · 由 AI 解读</div></div></div>
+</section>
+<section class="list-section"><h2>本周精选 Top {_PRERENDER_TOP_N}</h2>
+<ol class="prerender-list">
+{''.join(items)}
+</ol>
+<p><a href="#w={_esc(w['id'])}">查看完整 {len(w['finalists'])} 个项目
+（交互版：筛选 / 走势 / 完整解读）→</a></p>
+<p class="meta">每期纯静态页：{_esc(base)}/w/{_esc(w['id'])}/ ·
+<a href="{_esc(base)}/feed.xml">RSS 订阅</a></p>
+</section>
+<noscript><style>#prerender{{display:block !important}}</style></noscript>
+</div>
+"""
+
+
+def _inject_index(
+    out: Path, base: str, analytics: str, weeks: list[dict] | None = None
+) -> None:
     path = out / "index.html"
     page = path.read_text(encoding="utf-8").replace("__BASE_URL__", base)
+
+    # 首屏预渲染：把最新一期的看点与 Top N 直接写进 HTML（SEO / 转发卡片 / 无 JS）
+    if weeks:
+        latest = weeks[0]  # build() 已按 end 降序排列
+        no = len(weeks)
+        desc = (latest.get("highlights") or {}).get("headline") or _DEFAULT_OG_DESC
+        og_title = f"GitHub 破千周榜 · 第 {no} 期（{latest['start']} → {latest['end']}）"
+        page = (
+            page.replace('content="' + _DEFAULT_OG_DESC + '"', f'content="{_esc(desc)}"')
+            .replace(
+                '<meta name="description" content="' + _DEFAULT_OG_DESC[:-1] + '">',
+                f'<meta name="description" content="{_esc(desc)}">',
+            )
+            .replace(
+                '<meta property="og:title" content="GitHub 破千周榜 · github1K">',
+                f'<meta property="og:title" content="{_esc(og_title)}">',
+            )
+            .replace(
+                '<meta property="og:type" content="website">',
+                '<meta property="og:type" content="article">',
+            )
+            .replace("<title>GitHub 破千周榜</title>", f"<title>{_esc(og_title)}</title>")
+            .replace(
+                '  <div id="view-week">',
+                _render_prerender(latest, no, base) + '\n  <div id="view-week">',
+            )
+        )
+
     if analytics:
         if not _ANALYTICS_RE.match(analytics):
             raise SystemExit(f"--analytics 的值不合法：{analytics!r}")
@@ -613,6 +722,10 @@ def _inject_index(out: Path, base: str, analytics: str) -> None:
         ).replace(
             "connect-src 'self'",
             "connect-src 'self' https://*.goatcounter.com",
+        ).replace(
+            # count.js 在 beacon 不可用时退回用 <img> 上报，需要放开图片域
+            "img-src 'self' data:",
+            "img-src 'self' data: https://*.goatcounter.com",
         ).replace(
             "</body>",
             f'<script data-goatcounter="https://{analytics}.goatcounter.com/count" '
@@ -706,11 +819,11 @@ def build(out: Path, created_since: str, base_url: str, analytics: str = "") -> 
     # 静态分享页 / SEO / RSS
     base = base_url.rstrip("/")
     for no, w in enumerate(reversed(weeks), 1):
-        page = _render_week_page(w, no, base)
+        page = _render_week_page(w, no, base, analytics)
         (out / "w" / w["id"]).mkdir(parents=True, exist_ok=True)
         (out / "w" / w["id"] / "index.html").write_text(page, encoding="utf-8")
     for d in days:
-        page = _render_day_page(d, base)
+        page = _render_day_page(d, base, analytics)
         (out / "d" / d["date"]).mkdir(parents=True, exist_ok=True)
         (out / "d" / d["date"] / "index.html").write_text(page, encoding="utf-8")
     (out / "feed.xml").write_text(_render_feed(weeks, base), encoding="utf-8")
@@ -722,7 +835,7 @@ def build(out: Path, created_since: str, base_url: str, analytics: str = "") -> 
     if og.exists():
         (out / "assets").mkdir(exist_ok=True)
         shutil.copyfile(og, out / "assets" / "og.png")
-    _inject_index(out, base, analytics)
+    _inject_index(out, base, analytics, weeks)
     return len(weeks)
 
 
