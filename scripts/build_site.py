@@ -410,18 +410,23 @@ def _dump(obj: object, path: Path) -> None:
 # - /feed.xml：RSS 订阅；/sitemap.xml、/robots.txt：给搜索引擎
 
 _PAGE_CSS = (
-    "body{margin:0;background:#f4f5f7;color:#1f2329;line-height:1.7;"
+    "body{margin:0;background:#f7f8fa;color:#1f2329;line-height:1.75;"
     "font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}"
-    "main{max-width:760px;margin:0 auto;padding:24px 18px 48px}"
+    "main{max-width:720px;margin:0 auto;padding:40px 22px 64px}"
     "a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}"
     ".meta{color:#8f959e;font-size:.85rem}"
-    ".box{background:#fff;border:1px solid #e4e6eb;border-radius:12px;"
-    "padding:16px 20px;margin:14px 0}"
-    ".box .hl{font-size:1.1rem;font-weight:700;margin:4px 0 8px}"
-    ".eyebrow{color:#2563eb;font-size:.78rem;font-weight:600;letter-spacing:1px}"
-    "ol{padding-left:1.4em}li{margin:8px 0}"
-    "li .t{font-weight:600}"
-    "h1{font-size:1.4rem}h2{font-size:1.05rem;margin-top:28px}"
+    ".box{background:#fff;border:1px solid #e4e6eb;border-radius:14px;"
+    "padding:22px 26px;margin:22px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}"
+    ".box .hl{font-size:1.35rem;font-weight:750;line-height:1.4;margin:6px 0 12px;"
+    "letter-spacing:-.01em}"
+    ".eyebrow{color:#2563eb;font-size:.76rem;font-weight:650;letter-spacing:.16em}"
+    "h1{font-size:1.6rem;line-height:1.3;letter-spacing:-.02em;margin:.4em 0 .2em;"
+    "word-break:keep-all;overflow-wrap:anywhere}"
+    "h2{font-size:1.1rem;margin-top:34px;padding-bottom:8px;border-bottom:1px solid #e4e6eb}"
+    "ol{padding-left:1.25em}"
+    "ol li{margin:10px 0;padding-bottom:10px;border-bottom:1px solid #eef0f3}"
+    "ol li:last-child{border-bottom:none}"
+    "li .t{font-weight:650}"
 )
 
 
@@ -457,6 +462,7 @@ def _gc_pixel(analytics: str, page_path: str) -> str:
 
 def _render_week_page(w: dict, no: int, base: str, analytics: str = "") -> str:
     title = f"第 {no} 期 GitHub 破千周榜（{w['start']} → {w['end']}）"
+    heading = f"第 {no} 期 · 破千周榜"
     hl = w.get("highlights") or {}
     desc = hl.get("headline") or (
         f"本周 {w['total_breakthroughs'] or '—'} 个项目突破 1000 Star，"
@@ -497,8 +503,9 @@ def _render_week_page(w: dict, no: int, base: str, analytics: str = "") -> str:
 </head>
 <body><main>
 <p class="meta"><a href="{_esc(base)}/">GitHub 破千周榜</a> / 第 {no} 期</p>
-<h1>{_esc(title)}</h1>
-<p class="meta">本周共 {w['total_breakthroughs'] or '—'} 个项目突破 1000 Star，
+<h1>{_esc(heading)}</h1>
+<p class="meta" style="font-variant-numeric:tabular-nums">{w['start']} → {w['end']} ·
+本周共 {w['total_breakthroughs'] or '—'} 个项目突破 1000 Star，
 精选 {len(w['finalists'])} 个 · 由 AI 解读</p>
 <div class="box"><div class="eyebrow">本周看点</div><p class="hl">{_esc(hl.get('headline', ''))}</p>
 <ul>{points}</ul></div>
@@ -633,51 +640,6 @@ _ANALYTICS_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,60}$")
 _DEFAULT_OG_DESC = (
     "每天追踪刚突破 1000 Star 的 GitHub 新项目，每周精选 100 个，由 AI 写好中文解读。"
 )
-_PRERENDER_TOP_N = 20  # 首页预渲染展示的精选项目数
-
-
-def _render_prerender(w: dict, no: int, base: str) -> str:
-    """构建进 index.html 的静态首屏：最新一期的看点 + 前 N 个精选。
-
-    目的：搜索引擎 / 微信转发卡片 / 禁用 JS 的访客能直接看到内容
-    （JS 加载后会被替换成交互版）。所有文本经 _esc 转义。
-    """
-    hl = w.get("highlights") or {}
-    points = "".join(f"<li>{_esc(p)}</li>" for p in hl.get("points", []))
-    items = []
-    for i, p in enumerate(w["finalists"][:_PRERENDER_TOP_N], 1):
-        intro = p.get("intro") or {}
-        line = intro.get("one_liner") or (p.get("description") or "")[:60]
-        meta = [f"⭐ {p['current_stars'] or p['stars_at_breakthrough'] or '—'}"]
-        if p.get("weekly_gain"):
-            meta.append(f"一周 +{p['weekly_gain']:,}")
-        items.append(
-            f'<li><b>{_esc(p["name"])}</b> — {_esc(line)}'
-            f' <span class="meta">{i}. {" · ".join(_esc(m) for m in meta)}</span></li>'
-        )
-    return f"""<div id="prerender" class="prerender">
-<section class="hero">
-<div class="hero-title"><h2>第 {no} 期</h2>
-<span class="range">{w['start']} → {w['end']}</span></div>
-<div class="highlights"><div class="eyebrow">本周看点</div>
-<p class="headline">{_esc(hl.get('headline', ''))}</p>
-<ul>{points}</ul></div>
-<div class="stats"><div class="stat"><div class="label">本周突破 1K</div>
-<div class="value">{w['total_breakthroughs'] or '—'}</div>
-<div class="sub">精选 {len(w['finalists'])} 个 · 由 AI 解读</div></div></div>
-</section>
-<section class="list-section"><h2>本周精选 Top {_PRERENDER_TOP_N}</h2>
-<ol class="prerender-list">
-{''.join(items)}
-</ol>
-<p><a href="#w={_esc(w['id'])}">查看完整 {len(w['finalists'])} 个项目
-（交互版：筛选 / 走势 / 完整解读）→</a></p>
-<p class="meta">每期纯静态页：{_esc(base)}/w/{_esc(w['id'])}/ ·
-<a href="{_esc(base)}/feed.xml">RSS 订阅</a></p>
-</section>
-<noscript><style>#prerender{{display:block !important}}</style></noscript>
-</div>
-"""
 
 
 def _inject_index(
@@ -686,12 +648,12 @@ def _inject_index(
     path = out / "index.html"
     page = path.read_text(encoding="utf-8").replace("__BASE_URL__", base)
 
-    # 首屏预渲染：把最新一期的看点与 Top N 直接写进 HTML（SEO / 转发卡片 / 无 JS）
     if weeks:
         latest = weeks[0]  # build() 已按 end 降序排列
         no = len(weeks)
         desc = (latest.get("highlights") or {}).get("headline") or _DEFAULT_OG_DESC
         og_title = f"GitHub 破千周榜 · 第 {no} 期（{latest['start']} → {latest['end']}）"
+        # 转发卡片 / SEO：标题与摘要跟随最新一期；正文不预渲染，数据全在 /w/ /d/ 静态页
         page = (
             page.replace('content="' + _DEFAULT_OG_DESC + '"', f'content="{_esc(desc)}"')
             .replace(
@@ -707,10 +669,8 @@ def _inject_index(
                 '<meta property="og:type" content="article">',
             )
             .replace("<title>GitHub 破千周榜</title>", f"<title>{_esc(og_title)}</title>")
-            .replace(
-                '  <div id="view-week">',
-                _render_prerender(latest, no, base) + '\n  <div id="view-week">',
-            )
+            .replace("__LATEST_WEEK__", latest["id"])
+            .replace("__LATEST_ISSUE__", str(no))
         )
 
     if analytics:

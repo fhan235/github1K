@@ -245,15 +245,7 @@ async function loadWeek(id) {
   render();
 }
 
-/* ---------------- Hero：本周看点 + 数据速览 ---------------- */
-
-function stat(label, value, sub, valueClass) {
-  return el("div", { class: "stat" },
-    el("div", { class: "label", text: label }),
-    el("div", { class: "value" + (valueClass ? ` ${valueClass}` : ""), text: value }),
-    sub ? el("div", { class: "sub" }, sub) : null,
-  );
-}
+/* ---------------- Hero：本周看点 + 一行数据摘要 ---------------- */
 
 function renderHero() {
   const box = $("hero");
@@ -261,11 +253,7 @@ function renderHero() {
     const weeks = state.index.weeks;
     box.replaceChildren(
       el("div", { class: "hero-title" }, el("h2", { text: "全部往期" })),
-      el("div", { class: "stats" },
-        stat("收录期数", String(weeks.length)),
-        stat("累计精选项目", fmtNum(state.projects.length)),
-        stat("时间跨度", weeks.length ? `${weeks[weeks.length - 1].start} 起` : "—"),
-      ),
+      el("p", { class: "hero-facts", text: `收录 ${weeks.length} 期 · 累计精选 ${fmtNum(state.projects.length)} 个项目` }),
     );
     return;
   }
@@ -283,29 +271,23 @@ function renderHero() {
       )
     : null;
 
-  const repoSub = (name, extra) => {
-    const p = w.finalists.find((x) => x.name === name);
-    return [p ? repoLink(p) : name, extra ? ` · ${extra}` : ""];
-  };
+  // 数据压成一行杂志式副标题：只保留最有信息量的几项
+  const facts = [
+    `本周突破 ${w.total_breakthroughs != null ? fmtNum(w.total_breakthroughs) : "—"}`,
+    `精选 ${w.finalists.length}`,
+    s.top_gainer ? `涨势最猛 ${fmtGain(s.top_gainer.value)}` : null,
+    s.languages?.length ? `热门 ${s.languages[0][0]} ${s.languages[0][1]}` : null,
+    s.categories?.length ? `赛道 ${catLabel(s.categories[0][0]).replace(/^\S+\s/, "")}` : null,
+    `覆盖 ${covered}/7 天`,
+  ].filter(Boolean);
 
   box.replaceChildren(...[
     el("div", { class: "hero-title" },
       el("h2", { text: `第 ${issueNo} 期` }),
       el("span", { class: "range", text: weekLabel(w) }),
     ),
+    el("p", { class: "hero-facts", text: facts.join(" · ") }),
     highlights,
-    el("div", { class: "stats" },
-      stat("本周突破 1K", w.total_breakthroughs != null ? fmtNum(w.total_breakthroughs) : "—",
-        `精选 ${w.finalists.length} 个 · 数据覆盖 ${covered}/7 天`),
-      s.top_gainer ? stat("涨势最猛", fmtGain(s.top_gainer.value), repoSub(s.top_gainer.name, "一周"), "up") : null,
-      s.fastest ? stat("最快破千", s.fastest.value === 0 ? "当天" : `${s.fastest.value} 天`, repoSub(s.fastest.name, "从创建到破千")) : null,
-      s.languages?.length
-        ? stat("热门语言", s.languages[0][0], s.languages.map(([l, n]) => `${l} ${n}`).join(" · "))
-        : null,
-      s.categories?.length
-        ? stat("热门赛道", catLabel(s.categories[0][0]), s.categories.map(([c, n]) => `${catLabel(c)} ${n}`).join(" · "))
-        : null,
-    ),
     w.missing_days.length ? el("div", { class: "notice", text: `本周缺少 ${w.missing_days.join("、")} 的日报数据，部分项目可能未被统计。` }) : null,
     w.dry_run ? el("div", { class: "notice", text: "本期为 dry-run，未调用大模型：没有 AI 解读，类别统一为「其他」。" }) : null,
   ].filter(Boolean));
@@ -528,7 +510,7 @@ function renderFeature(p) {
           sp.node,
         )
       : null,
-    metaTags(p),
+    metaTags(p, p.rank === 1 ? 4 : 2),
     riskNote(p),
     dailyLink(p),
     intro
@@ -690,13 +672,14 @@ function renderDailyHero() {
       el("h2", { text: `${d.date} 日报` }),
       el("span", { class: "range", text: `${s.projects.length} 个项目破千` }),
     ),
+    el("p", { class: "hero-facts", text: [
+      `破千 ${s.projects.length}`,
+      d.has_digest ? "带 AI 解读" : "无 AI 解读",
+      d.gained_total ? `合计增量 ${fmtGain(d.gained_total)}` : null,
+      top ? `日增第一 ${fmtGain(top.gained)}` : null,
+      langTop.length ? `热门 ${langTop.map(([l, n]) => `${l} ${n}`).join(" / ")}` : null,
+    ].filter(Boolean).join(" · ") }),
     highlights,
-    el("div", { class: "stats" },
-      stat("当日破千", String(s.projects.length), d.has_digest ? "全部带 AI 解读" : "无 AI 解读"),
-      d.gained_total ? stat("合计增量", fmtGain(d.gained_total), "可信增量的总和", "up") : null,
-      top ? stat("日增第一", fmtGain(top.gained), [repoLink(top)]) : null,
-      langTop.length ? stat("热门语言", langTop[0][0], langTop.map(([l, n]) => `${l} ${n}`).join(" · ")) : null,
-    ),
     d.unreliable
       ? el("div", { class: "notice", text: "当天的对比基线不完整，多数项目的单日增量是伪增量（多日积少成多），请只看 Star 总数。" })
       : null,
