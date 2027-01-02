@@ -14998,5 +14998,505 @@
     "week": "2026-W52",
     "date": "2026-12-25",
     "score": 51.5
+  },
+  "dkaraush/tinyasr": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 90.0
+  },
+  "context-dot-dev/blood-browser": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 89.4
+  },
+  "everettjf/PocketNT": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 89.3
+  },
+  "DeadInternetStudios/wet-pixels": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 88.4
+  },
+  "lusor-ai/lusor": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 86.9
+  },
+  "yushui2022/Moltskin-Browser": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 86.5
+  },
+  "anomalyco/bloodshot": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 86.0
+  },
+  "fursonek/smooth": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 86.0
+  },
+  "zhinea/tinydroid": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 84.2
+  },
+  "cheng8214/LenoMusic": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 83.1
+  },
+  "recompdev/tequila": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 82.9
+  },
+  "NarYuki/Droidmony": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 82.3
+  },
+  "dream-num/openworkspace": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 82.2
+  },
+  "colombo-77/Trapman": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 79.1
+  },
+  "thom-heinrich/piratecontextprotocol": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 77.9
+  },
+  "pingdotgg/t3os": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 76.5
+  },
+  "mino-minomushi/NatuPy": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 74.7
+  },
+  "AliSharjeell/BUADive": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 73.5
+  },
+  "grapedjuice/aeri": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 72.3
+  },
+  "LocalMaxxer/LocalMaxxer": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 71.8
+  },
+  "thisnick/agent-wechat": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 71.4
+  },
+  "CMToolbox/WARP.yaml": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 71.1
+  },
+  "cihataykas/talktofit-3d-exercises": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 70.3
+  },
+  "TargetZero1/paperbat": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 70.0
+  },
+  "poteto/brainmaxxing": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 69.8
+  },
+  "AgentlyLabs/OpenFactory": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 69.8
+  },
+  "GuqierMcl/MailX": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 69.8
+  },
+  "hejingzhouai/geminidock": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 69.8
+  },
+  "nassim-arifette/mobile-runner": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 69.2
+  },
+  "brocketdesign/cat-cursor": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 69.1
+  },
+  "tensorpass/aiconnect": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 68.9
+  },
+  "realMatthewhsu/folkbench-mcp": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 67.4
+  },
+  "starixs/StarDive": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 67.2
+  },
+  "TriptoAfsin/plugged": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 66.7
+  },
+  "BreadJS/elnino": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 65.5
+  },
+  "margbug01/OpenBar": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 65.5
+  },
+  "uamo11/OpenManager": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 65.3
+  },
+  "imetn/homelab-os": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 65.2
+  },
+  "Cam396/ProjectMalum": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 65.2
+  },
+  "HyunSeob/droidpod": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 64.6
+  },
+  "Sujalx77/Rustyrar": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 64.4
+  },
+  "daugf2527/maiyulao-cad": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 64.3
+  },
+  "zuhairhalawa/idorbite": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 64.1
+  },
+  "rysana-os/ftlc": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 64.1
+  },
+  "WindySha/WinDroid": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 64.1
+  },
+  "cayden970207/nb3-pixel-craft": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 63.9
+  },
+  "huggingface/funes": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 63.6
+  },
+  "AFK-in-RL/tsubasa": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 63.6
+  },
+  "xirtus/Mapsynth": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 63.4
+  },
+  "businiaoyo/paperfly-stage": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 63.4
+  },
+  "Taocrypt/MicMask": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 63.3
+  },
+  "meshy-dev/ThreeRT": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 63.0
+  },
+  "Buggo404/RID-Uninstaller": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 62.6
+  },
+  "GoogleCloudPlatform/knowledge-compiler": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 62.5
+  },
+  "Joker-x-dev/DeftHand": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 62.4
+  },
+  "perfree/deskglaze": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 62.4
+  },
+  "andrewtdiz/anime-pilot": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 62.1
+  },
+  "EddizEge/nobody": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 62.1
+  },
+  "Jonnyhlkw/free-home-line": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 61.8
+  },
+  "huizhi-ai/AI-IAM": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 61.7
+  },
+  "nfzerox/macOSOniPad": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 61.6
+  },
+  "jidouqie/goldcage": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 61.3
+  },
+  "MassLab-SII/WorldAAKit": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 61.1
+  },
+  "2hjaito/davish": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 61.1
+  },
+  "openai/openai-live-esp32": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 60.7
+  },
+  "newfpv/YaJarvis": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 60.6
+  },
+  "erfanzar/inferrax": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 60.5
+  },
+  "Peteroooooooo/remote-control": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 60.4
+  },
+  "kklemon/gpucc": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 59.9
+  },
+  "constantterm/gln": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 59.6
+  },
+  "Lanqiao-Luca/ai-video-marker": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 59.4
+  },
+  "andrew-babo/gflow4ai": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 59.4
+  },
+  "NotHGM/save-garage": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 59.2
+  },
+  "xraymemory/shrooms.md": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 59.1
+  },
+  "y5ez3g/facadecode": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 59.1
+  },
+  "clipy-recorder/video-to-markdown": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 59.0
+  },
+  "ZiChuanLan/Resource-radar": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 59.0
+  },
+  "132465798a/zx-study": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 58.6
+  },
+  "facebookresearch/stem-fission": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 58.5
+  },
+  "AffPapa/Kaban": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 58.4
+  },
+  "HSgod/ViceTuner": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 58.0
+  },
+  "githubnext/pdd-kit": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 57.8
+  },
+  "Water-Run/deepseek-harness-uncensored": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 57.6
+  },
+  "HRuiCcc/RuiC-MusicDock": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 57.6
+  },
+  "tu95/Skypro": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 57.3
+  },
+  "soci-art/3uFPSync-iOS": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 57.2
+  },
+  "niyouqianma/workbuddy2api-hub": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 57.1
+  },
+  "LeoBernazzoli/co-op": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 56.9
+  },
+  "HerRei/local-upscale": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 56.7
+  },
+  "devzeroo/PacketTriage": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 56.3
+  },
+  "jd-opensource/AnyDive": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 56.2
+  },
+  "petergyang/video-explainer": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 56.1
+  },
+  "mitcad/Mitcad": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 56.1
+  },
+  "Aenvo/MuseLink": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 56.0
+  },
+  "wyzowl/sfx-kit": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 55.9
+  },
+  "farrashaykar/not-just-x": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 55.6
+  },
+  "bubugx/lumo": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 55.6
+  },
+  "Swordpdf/ps5-fgng": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 55.5
+  },
+  "papapitufo/atlas": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 55.5
+  },
+  "genex-games/genex-desktop": {
+    "week": "2026-W53",
+    "date": "2027-01-01",
+    "score": 55.4
   }
 }
